@@ -275,7 +275,7 @@
       cache(att);
       if (!res.ok) {
         var m = (res.d && (res.d.message || res.d.hint)) || "";
-        montre(err, /trop_de_demandes/.test(m) ? "Vous avez déjà envoyé plusieurs demandes dans l'heure : elles sont bien arrivées." : "Votre demande n'a pas pu être enregistrée. Réessayez dans un instant, ou appelez le 06 30 52 99 86.");
+        montre(err, /trop_de_demandes/.test(m) ? "Vous avez déjà envoyé plusieurs demandes dans l'heure : elles sont bien arrivées." : "Votre demande n'a pas pu être enregistrée. Réessayez dans un instant, ou écrivez-nous depuis la page apcgestion.fr/demande.");
         btn.disabled = false; return;
       }
       document.getElementById("numero").textContent = res.d.numero_dossier;

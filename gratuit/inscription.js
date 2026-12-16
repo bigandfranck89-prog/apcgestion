@@ -23,12 +23,12 @@
     nb_lots: "Indiquez le nombre de lots principaux (de 1 à 500).",
     telephone: "Ce numéro ne semble pas valide (le téléphone est facultatif).",
     conditions_non_acceptees: "Cochez la case pour accepter les conditions du mois gratuit.",
-    conditions_inconnues: "Les inscriptions ne sont pas encore ouvertes. Réessayez dans quelques jours, ou appelez Franck au 06 30 52 99 86.",
+    conditions_inconnues: "Les inscriptions ne sont pas encore ouvertes. Réessayez dans quelques jours, ou écrivez-nous depuis la page apcgestion.fr/demande.",
     limite_adresse: "Plusieurs inscriptions viennent déjà de cette adresse aujourd'hui. Réessayez demain.",
     limite_poste: "Plusieurs inscriptions viennent déjà de ce poste aujourd'hui. Réessayez demain.",
     limite_jour: "Trop d'inscriptions aujourd'hui. Réessayez demain."
   };
-  var ECHEC = "L'inscription n'a pas abouti. Réessayez dans un instant, ou appelez Franck au 06 30 52 99 86.";
+  var ECHEC = "L'inscription n'a pas abouti. Réessayez dans un instant, ou écrivez-nous depuis la page apcgestion.fr/demande.";
 
   function source(v) {
     var s = (v && v.src) || "";
