@@ -272,7 +272,7 @@ nav a.nav-tel{font-weight:700;color:var(--terra-d);white-space:nowrap}
       <div class="kpi"><b>6 €</b><span>par lot et par mois, tout compris, réglé mois par mois — <a href="#prix">le détail selon la taille</a></span></div>
       <div class="kpi"><b>0</b><span>logiciel à apprendre : votre boîte mail suffit</span></div>
     </div>
-    <div class="card warn attente" id="attente" role="status"><b>Nous ouvrons les copropriétés une par une.</b> Pour accompagner chacune comme il faut au démarrage, les nouvelles copropriétés sont inscrites sur liste d'attente : nous revenons vers vous sous un à deux mois, dans l'ordre d'arrivée. Vous pouvez déjà nous décrire votre situation.</div>
+    <div class="card warn attente" id="attente" role="status"></div>
   </div>
 </section>
 
@@ -514,10 +514,11 @@ nav a.nav-tel{font-weight:700;color:var(--terra-d);white-space:nowrap}
   }
   inp.addEventListener("input", calc); calc();
   fetch("/etat.json?" + Date.now()).then(function(r){ return r.json(); }).then(function(e){
-    if (e && e.mode === "attente") {
-      var a = document.getElementById("attente"); a.classList.add("on");
-      if (e.message) { a.innerHTML = "<b>" + e.titre + "</b> " + e.message; }
-    }
+    if (!e || e.mode !== "attente") return;
+    var a = document.getElementById("attente");
+    function afficheMode(titre, message){ a.innerHTML = "<b>" + titre + "</b> " + message; a.classList.add("on"); }
+    if (e.message) { afficheMode(e.titre || "", e.message); return; }
+    fetch("/attente.json?" + Date.now()).then(function(r){ return r.json(); }).then(function(t){ afficheMode(t.accueil_titre, t.accueil_message); }).catch(function(){});
   }).catch(function(){});
 })();
 (function(){
