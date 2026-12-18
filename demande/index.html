@@ -26,7 +26,7 @@
     <div id="formulaire">
       <h1>Décrivez votre situation</h1>
       <p class="lead">Prenez le temps qu'il faut : plus votre message est précis, plus la réponse sera précise. Vous recevrez un numéro de dossier immédiatement, et une réponse détaillée <strong>sous 48 heures ouvrées</strong>.</p>
-      <div class="card warn small" id="attente" style="display:none" role="status"><strong>Liste d'attente.</strong> Nous ouvrons les copropriétés une par une : pour accompagner chacune comme il faut au démarrage, les nouvelles copropriétés sont inscrites sur liste d'attente, dans l'ordre d'arrivée. Décrivez quand même votre situation : nous revenons vers vous sous un à deux mois.</div>
+      <div class="card warn small" id="attente" style="display:none" role="status"></div>
       <div class="card terra small">
         <strong>Vous préférez en parler ?</strong> Appelez-moi au <a href="tel:+33630529986">06 30 52 99 86</a>. Si je ne décroche pas, laissez un message, je vous rappelle. Le suivi se fait ensuite par écrit, pour que chaque échange vous laisse une trace.
       </div>
@@ -163,7 +163,13 @@
 
   msg.addEventListener("input", function(){ cpt.textContent = msg.value.length; });
   fetch("/etat.json?" + Date.now()).then(function(r){ return r.json(); }).then(function(e){
-    if (e && e.mode === "attente") { attente = true; document.getElementById("attente").style.display = "block"; btn.textContent = "M'inscrire sur la liste d'attente"; }
+    if (!e || e.mode !== "attente") return;
+    attente = true;
+    fetch("/attente.json?" + Date.now()).then(function(r){ return r.json(); }).then(function(t){
+      var a = document.getElementById("attente");
+      a.innerHTML = "<strong>" + t.demande_titre + "</strong> " + t.demande_message; a.style.display = "block";
+      btn.textContent = t.demande_bouton;
+    }).catch(function(){});
   }).catch(function(){});
 
   function montre(el, texte){ el.textContent = texte; el.classList.add("on"); }
