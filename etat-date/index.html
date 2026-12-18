@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>État daté préparé en ligne, 49 €</title>
+<meta name="description" content="État daté d'un lot de copropriété pour 49 € : vous envoyez les papiers, nous préparons le document, le syndic le vérifie, le signe et l'envoie au notaire. Payé après relecture.">
+<link rel="canonical" href="https://apcgestion.fr/etat-date/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="État daté préparé en ligne, 49 €">
+<meta property="og:description" content="Vous envoyez les papiers, nous préparons le document, le syndic le vérifie et le signe.">
+<meta property="og:url" content="https://apcgestion.fr/etat-date/">
+<meta property="og:image" content="https://apcgestion.fr/og-apc.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/vente.css">
+<link rel="icon" href="/logo-apc.svg" type="image/svg+xml">
+<script src="/src.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"État daté préparé en ligne","serviceType":"État daté","areaServed":"FR","url":"https://apcgestion.fr/etat-date/","provider":{"@type":"Organization","@id":"https://apcgestion.fr/#org","name":"APC — Assistance Petites Copropriétés"},"offers":{"@type":"Offer","price":"49","priceCurrency":"EUR","url":"https://apcgestion.fr/etat-date/"}}</script>
+</head>
+<body>
+
+<header class="fin">
+  <div class="wrap">
+    <a href="/"><img src="/logo-apc.svg" alt="APC — Assistance Petites Copropriétés"></a>
+    <a class="tel" href="tel:+33630529986">06 30 52 99 86</a>
+  </div>
+</header>
+
+<main id="formulaire">
+<section class="hero">
+  <div class="wrap">
+    <h1>L'état daté, préparé en ligne</h1>
+    <p class="lead">Avant l'acte de vente, le notaire demande un état daté au syndic. Envoyez-nous les papiers de la copropriété : nous préparons le document, le syndic le vérifie, le signe et l'envoie au notaire.</p>
+    <div class="tarif"><b>49 €</b><span>Un seul prix. Vous payez après avoir relu le document.</span></div>
+    <a class="btn gros" href="#commande">Commander l'état daté</a>
+    <ul class="oui">
+      <li>Le document à relire <strong>sous 2 jours ouvrés</strong></li>
+      <li>Les trois parties et l'annexe demandées par le décret du 17 mars 1967, article 5</li>
+      <li>Il reste <strong>le document du syndic</strong> : lui seul le signe et l'adresse au notaire</li>
+    </ul>
+    <div class="card small">Vous vendez et la promesse n'est pas encore signée ? C'est d'abord le pré-état daté qu'il vous faut : <a href="/pre-etat-date/">pré-état daté en ligne, 19 €</a>.</div>
+
+    <h2>Les papiers à préparer</h2>
+    <ul class="puces">
+      <li>Le relevé du compte du vendeur tenu par le syndic : ce qu'il a payé, ce qu'il doit encore</li>
+      <li>Les procès-verbaux des trois dernières assemblées</li>
+      <li>Les comptes des deux dernières années et le dernier budget voté</li>
+      <li>Le montant du fonds de travaux et des avances, s'il y en a</li>
+      <li>Le règlement de copropriété, ou la page qui donne les tantièmes du lot</li>
+    </ul>
+
+    <div class="commande" id="commande">
+      <h2>Commander l'état daté</h2>
+      <form id="f" data-doc="etat_date" novalidate>
+        <div class="deux">
+          <div class="champ"><label for="nom">Votre nom et prénom</label><input type="text" id="nom" autocomplete="name" required maxlength="120"></div>
+          <div class="champ"><label for="email">Votre adresse e-mail</label><input type="email" id="email" autocomplete="email" required maxlength="180"><p class="aide">Le document vous sera envoyé à cette adresse.</p></div>
+        </div>
+        <div class="champ"><label for="adresse">Adresse du logement vendu et numéro de lot</label><input type="text" id="adresse" required maxlength="300" placeholder="Ex. : 12 rue des Tilleuls, 89100 Sens, lot n° 4"></div>
+        <div class="champ">
+          <label>Le syndic est-il professionnel ou bénévole ?</label>
+          <div class="radios">
+            <label><input type="radio" name="syndic" value="bénévole"> <span><b>Bénévole</b><br><span class="aide">Un copropriétaire de l'immeuble</span></span></label>
+            <label><input type="radio" name="syndic" value="professionnel"> <span><b>Professionnel</b><br><span class="aide">Un cabinet, une agence</span></span></label>
+          </div>
+        </div>
+        <div class="deux">
+          <div class="champ"><label for="promesse">Date prévue de l'acte de vente <span class="opt">facultatif</span></label><input type="text" id="promesse" maxlength="40" placeholder="Ex. : 15/02/2027"></div>
+          <div class="champ"><label for="message">Quelque chose à nous préciser ? <span class="opt">facultatif</span></label><input type="text" id="message" maxlength="1500"></div>
+        </div>
+        <div class="champ">
+          <label>Les papiers</label>
+          <div class="depot" id="depot" tabindex="0" role="button" aria-controls="fichier">
+            <span class="ic" aria-hidden="true">📎</span>
+            <strong>Choisir les photos ou les PDF</strong><br>
+            <span class="aide">20 fichiers au plus, 25 Mo par fichier</span>
+          </div>
+          <input type="file" id="fichier" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx,.xls,.xlsx,.zip">
+          <ul class="fichiers" id="liste"></ul>
+          <p class="aide">Les fichiers vont dans un espace privé hébergé dans l'Union européenne. Personne ne peut les voir depuis le site.</p>
+        </div>
+
+        <details class="q">
+          <summary>Les conditions de la prestation</summary>
+          <div class="cgv">
+            <h3>1. Qui fait quoi</h3>
+            <p>Le service est fourni par Franck Bigand, entrepreneur individuel, sous le nom APC — Assistance Petites Copropriétés, 7 lieu-dit Les Martins, 89330 Verlin, SIREN 519 339 170, téléphone 06 30 52 99 86, copropriete@apcgestion.fr. APC n'est pas un syndic et n'agit pas au nom du syndicat des copropriétaires : il prépare l'état daté pour le syndic, à partir des papiers fournis. Le syndic le vérifie, le signe et l'adresse lui-même au notaire.</p>
+            <h3>2. Prix et paiement</h3>
+            <p>État daté : 49 €. TVA non applicable (art. 293 B du CGI). Rien n'est payé à la commande. Vous recevez d'abord le document à relire. Quand les chiffres sont validés, vous payez par le lien de paiement, et le document final vous est envoyé avec la facture. Si vous ne validez pas, vous ne devez rien.</p>
+            <h3>3. Délai</h3>
+            <p>Le document à relire est envoyé par e-mail au plus tard 2 jours ouvrés après réception de tous les papiers nécessaires. S'il en manque, nous vous écrivons : le délai court à partir du dernier papier reçu. Le document final est envoyé au plus tard le jour ouvré qui suit votre paiement.</p>
+            <h3>4. Droit de rétractation (particuliers)</h3>
+            <p>Si vous êtes un particulier, vous pouvez vous rétracter pendant 14 jours à compter de votre demande, sans motif et sans frais, en un clic sur la page <a href="/retractation/">Se rétracter</a>, par e-mail à copropriete@apcgestion.fr, ou avec le formulaire type de cette même page. Nous vous en accusons réception par e-mail sans délai. Si vous nous demandez de commencer tout de suite (case ci-dessous), et que le document vous est entièrement livré avant la fin des 14 jours, vous ne pouvez plus vous rétracter (Code de la consommation, art. L.221-28, 1°). Si vous vous rétractez après le début du travail, sans qu'il soit terminé, vous ne payez que la part déjà faite (art. L.221-25).</p>
+            <h3>5. Les chiffres</h3>
+            <p>Le document reprend les chiffres des papiers fournis. Il ne peut pas être plus juste que ces papiers : signalez-nous tout document que vous savez incomplet ou faux. Si le notaire demande ensuite une correction, elle est faite sans supplément.</p>
+            <h3>6. Réclamations et médiation</h3>
+            <p>Toute réclamation se fait par écrit à copropriete@apcgestion.fr, réponse sous 48 heures ouvrées. Conformément aux dispositions du Code de la consommation concernant « le processus de médiation des litiges de la consommation », après nous avoir sollicités et à défaut de réponse vous satisfaisant, vous avez la possibilité de recourir gratuitement à une procédure de médiation de la consommation auprès de : CM2C (Centre de la Médiation de la Consommation de Conciliateurs de Justice), 49 rue de Ponthieu, 75008 Paris. Tél : 01 89 47 00 14. Site internet : <a href="https://www.cm2c.net/declarer-un-litige.php" target="_blank" rel="noopener">https://www.cm2c.net/declarer-un-litige.php</a>. Mail : <a href="mailto:litiges@cm2c.net">litiges@cm2c.net</a>.</p>
+            <h3>7. Vos données</h3>
+            <p>Vos informations et vos papiers servent uniquement à préparer votre dossier. Ils sont conservés trois ans, hébergés dans l'Union européenne, ni vendus ni cédés. Leur lecture automatique peut être faite par l'intelligence artificielle d'Anthropic, aux États-Unis, dans le cadre des clauses contractuelles types de la Commission européenne. Vous pouvez en demander l'effacement à tout moment.</p>
+          </div>
+        </details>
+
+        <div class="champ">
+          <label class="coche"><input type="checkbox" id="cgv" required> <span>J'ai lu et j'accepte les conditions de la prestation, et j'accepte que mes informations servent à préparer mon dossier.</span></label>
+        </div>
+        <div class="champ">
+          <label class="coche"><input type="checkbox" id="tout_de_suite"> <span><strong>Commencez tout de suite</strong>, sans attendre la fin du délai de rétractation de 14 jours. Je sais qu'une fois le document entièrement livré, je ne pourrai plus me rétracter. <span class="opt">Sans cette case, nous commençons au 15e jour.</span></span></label>
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" tabindex="-1" autocomplete="off"></div>
+        <div class="msg err" id="erreur" role="alert"></div>
+        <div class="msg info" id="patiente" role="status"></div>
+        <div class="cta">
+          <button type="submit" class="btn gros" id="envoyer" style="width:100%">Envoyer ma demande, je paie après relecture</button>
+          <p class="sous">Vous recevez tout de suite votre numéro de dossier, à l'écran et par e-mail.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap" style="padding-top:34px">
+  <div class="confirm" id="confirmation" role="status" aria-live="polite">
+    <span class="ic" aria-hidden="true">✅</span>
+    <h2>Votre demande est bien arrivée</h2>
+    <p>Votre numéro de dossier :</p>
+    <div class="dossier" id="numero">…</div>
+    <p>Reçue le <strong id="recu">…</strong> (heure de Paris). Un accusé de réception part à votre adresse e-mail dans les minutes qui viennent : gardez-le.</p>
+    <p class="small mut" id="depot-ok" style="display:none"></p>
+    <p class="small mut">Vous changez d'avis ? Vous pouvez vous rétracter sur la page <a href="/retractation/">Se rétracter</a>, avec ce numéro.</p>
+  </div>
+</div>
+
+<div class="barre-tel" id="barre-tel"><a class="btn" href="#commande">Commander, 49 €</a></div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>APC — Assistance Petites Copropriétés</strong> · Franck Bigand, entrepreneur individuel · 7 lieu-dit Les Martins, 89330 Verlin · SIREN 519 339 170 · 06 30 52 99 86</p>
+    <p class="small"><a href="/pre-etat-date/">Pré-état daté</a> · <a href="/retractation/">Se rétracter</a> · <a href="/">Le logiciel APC pour syndics bénévoles</a></p>
+  </div>
+</footer>
+
+<script src="/commande-vente.js" defer></script>
+<script src="/visite.js" defer></script>
+</body>
+</html>
