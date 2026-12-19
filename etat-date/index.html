@@ -31,7 +31,7 @@
   <div class="wrap">
     <h1>L'état daté, préparé en ligne</h1>
     <p class="lead">Avant l'acte de vente, le notaire demande un état daté au syndic. Envoyez-nous les papiers de la copropriété : nous préparons le document, le syndic le vérifie, le signe et l'envoie au notaire.</p>
-    <div class="tarif"><b>49 €</b><span>Un seul prix. Vous payez après avoir relu le document.</span></div>
+    <div class="tarif"><b>49 €</b><span>Un seul prix. Vous payez après avoir relu le document, par carte bancaire.</span></div>
     <a class="btn gros" href="#commande">Commander l'état daté</a>
     <ul class="oui">
       <li>Le document à relire <strong>sous 2 jours ouvrés</strong></li>
@@ -51,6 +51,7 @@
 
     <div class="commande" id="commande">
       <h2>Commander l'état daté</h2>
+      <p>49 €, à payer seulement si vous validez le document, par carte bancaire, sur une page de paiement sécurisée.</p>
       <form id="f" data-doc="etat_date" novalidate>
         <div class="deux">
           <div class="champ"><label for="nom">Votre nom et prénom</label><input type="text" id="nom" autocomplete="name" required maxlength="120"></div>
@@ -58,11 +59,12 @@
         </div>
         <div class="champ"><label for="adresse">Adresse du logement vendu et numéro de lot</label><input type="text" id="adresse" required maxlength="300" placeholder="Ex. : 12 rue des Tilleuls, 89100 Sens, lot n° 4"></div>
         <div class="champ">
-          <label>Le syndic est-il professionnel ou bénévole ?</label>
+          <label>Le syndic est-il professionnel ou bénévole&nbsp;?</label>
           <div class="radios">
             <label><input type="radio" name="syndic" value="bénévole"> <span><b>Bénévole</b><br><span class="aide">Un copropriétaire de l'immeuble</span></span></label>
             <label><input type="radio" name="syndic" value="professionnel"> <span><b>Professionnel</b><br><span class="aide">Un cabinet, une agence</span></span></label>
           </div>
+          <div class="msg info" id="syndic-pro" role="status">Si le syndic est un professionnel, c'est lui qui établit l'état daté : demandez-le-lui. Cette page s'adresse aux copropriétés à syndic bénévole.</div>
         </div>
         <div class="deux">
           <div class="champ"><label for="promesse">Date prévue de l'acte de vente <span class="opt">facultatif</span></label><input type="text" id="promesse" maxlength="40" placeholder="Ex. : 15/02/2027"></div>
@@ -86,13 +88,13 @@
             <h3>1. Qui fait quoi</h3>
             <p>Le service est fourni par Franck Bigand, entrepreneur individuel, sous le nom APC — Assistance Petites Copropriétés, 7 lieu-dit Les Martins, 89330 Verlin, SIREN 519 339 170, téléphone 06 30 52 99 86, copropriete@apcgestion.fr. APC n'est pas un syndic et n'agit pas au nom du syndicat des copropriétaires : il prépare l'état daté pour le syndic, à partir des papiers fournis. Le syndic le vérifie, le signe et l'adresse lui-même au notaire.</p>
             <h3>2. Prix et paiement</h3>
-            <p>État daté : 49 €. TVA non applicable (art. 293 B du CGI). Rien n'est payé à la commande. Vous recevez d'abord le document à relire. Quand les chiffres sont validés, vous payez par le lien de paiement, et le document final vous est envoyé avec la facture. Si vous ne validez pas, vous ne devez rien.</p>
+            <p>État daté : 49 €. TVA non applicable (art. 293 B du CGI). Rien n'est payé à la commande. Vous recevez d'abord le document à relire, avec un lien « Je valide les chiffres et je paie 49 € ». Ce lien ouvre tout de suite le paiement : vous payez par carte bancaire, sur une page de paiement sécurisée. Le document final vous est ensuite envoyé avec la facture. Si vous ne validez pas, vous ne devez rien.</p>
             <h3>3. Délai</h3>
-            <p>Le document à relire est envoyé par e-mail au plus tard 2 jours ouvrés après réception de tous les papiers nécessaires. S'il en manque, nous vous écrivons : le délai court à partir du dernier papier reçu. Le document final est envoyé au plus tard le jour ouvré qui suit votre paiement.</p>
+            <p>Le document à relire est envoyé par e-mail au plus tard 2 jours ouvrés après réception de tous les papiers nécessaires. S'il en manque, nous vous écrivons : le délai court à partir du dernier papier reçu. Si vous n'avez pas coché « Commencez tout de suite », il court à partir du 15e jour après votre demande. Le document final est envoyé au plus tard le jour ouvré qui suit votre paiement.</p>
             <h3>4. Droit de rétractation (particuliers)</h3>
-            <p>Si vous êtes un particulier, vous pouvez vous rétracter pendant 14 jours à compter de votre demande, sans motif et sans frais, en un clic sur la page <a href="/retractation/">Se rétracter</a>, par e-mail à copropriete@apcgestion.fr, ou avec le formulaire type de cette même page. Nous vous en accusons réception par e-mail sans délai. Si vous nous demandez de commencer tout de suite (case ci-dessous), et que le document vous est entièrement livré avant la fin des 14 jours, vous ne pouvez plus vous rétracter (Code de la consommation, art. L.221-28, 1°). Si vous vous rétractez après le début du travail, sans qu'il soit terminé, vous ne payez que la part déjà faite (art. L.221-25).</p>
+            <p>Si vous êtes un particulier, vous pouvez vous rétracter pendant 14 jours à compter de votre demande, sans motif et sans frais, en un clic sur la page <a href="/retractation/">Se rétracter</a>, par e-mail à copropriete@apcgestion.fr, ou avec le formulaire type de cette même page. Nous vous en accusons réception par e-mail sans délai. Si vous nous demandez de commencer tout de suite (case ci-dessous), et que le document final vous est livré avant la fin des 14 jours, vous ne pouvez plus vous rétracter (Code de la consommation, art. L.221-28, 1°). Si vous vous rétractez avant d'avoir payé, vous ne devez rien. Si vous vous rétractez après avoir payé et avant d'avoir reçu le document final, vous êtes remboursé en entier sous 14 jours.</p>
             <h3>5. Les chiffres</h3>
-            <p>Le document reprend les chiffres des papiers fournis. Il ne peut pas être plus juste que ces papiers : signalez-nous tout document que vous savez incomplet ou faux. Si le notaire demande ensuite une correction, elle est faite sans supplément.</p>
+            <p>Ce service est une aide administrative. Le syndic vérifie le document avant de le signer : il en reste seul responsable. Le document reprend les chiffres des papiers fournis. Il ne peut pas être plus juste que ces papiers : signalez-nous tout document que vous savez incomplet ou faux. Si le notaire demande ensuite une correction, elle est faite sans supplément.</p>
             <h3>6. Réclamations et médiation</h3>
             <p>Toute réclamation se fait par écrit à copropriete@apcgestion.fr, réponse sous 48 heures ouvrées. Conformément aux dispositions du Code de la consommation concernant « le processus de médiation des litiges de la consommation », après nous avoir sollicités et à défaut de réponse vous satisfaisant, vous avez la possibilité de recourir gratuitement à une procédure de médiation de la consommation auprès de : CM2C (Centre de la Médiation de la Consommation de Conciliateurs de Justice), 49 rue de Ponthieu, 75008 Paris. Tél : 01 89 47 00 14. Site internet : <a href="https://www.cm2c.net/declarer-un-litige.php" target="_blank" rel="noopener">https://www.cm2c.net/declarer-un-litige.php</a>. Mail : <a href="mailto:litiges@cm2c.net">litiges@cm2c.net</a>.</p>
             <h3>7. Vos données</h3>
@@ -104,13 +106,13 @@
           <label class="coche"><input type="checkbox" id="cgv" required> <span>J'ai lu et j'accepte les conditions de la prestation, et j'accepte que mes informations servent à préparer mon dossier.</span></label>
         </div>
         <div class="champ">
-          <label class="coche"><input type="checkbox" id="tout_de_suite"> <span><strong>Commencez tout de suite</strong>, sans attendre la fin du délai de rétractation de 14 jours. Je sais qu'une fois le document entièrement livré, je ne pourrai plus me rétracter. <span class="opt">Sans cette case, nous commençons au 15e jour.</span></span></label>
+          <label class="coche"><input type="checkbox" id="tout_de_suite"> <span><strong>Commencez tout de suite</strong>, sans attendre la fin du délai de rétractation de 14 jours. Je sais qu'une fois le document final livré, je ne pourrai plus me rétracter. <span class="opt">Sans cette case, nous commençons au 15e jour.</span></span></label>
         </div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" tabindex="-1" autocomplete="off"></div>
         <div class="msg err" id="erreur" role="alert"></div>
         <div class="msg info" id="patiente" role="status"></div>
         <div class="cta">
-          <button type="submit" class="btn gros" id="envoyer" style="width:100%">Envoyer ma demande, je paie après relecture</button>
+          <button type="submit" class="btn gros" id="envoyer" style="width:100%">Envoyer ma demande : 49 € à payer si je valide le document</button>
           <p class="sous">Vous recevez tout de suite votre numéro de dossier, à l'écran et par e-mail.</p>
         </div>
       </form>
