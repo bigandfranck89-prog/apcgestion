@@ -67,6 +67,12 @@
   }
   function propre(nom) { return nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9._-]/g, "_").slice(-90); }
 
+  /* Page état daté : un syndic professionnel établit lui-même son état daté (décret 67-223, article 5), la page le dit et n'envoie pas la demande. */
+  var pro = el("syndic-pro");
+  if (pro) Array.prototype.forEach.call(f.querySelectorAll("input[name=syndic]"), function (r) {
+    r.addEventListener("change", function () { pro.classList.toggle("on", r.checked && r.value === "professionnel"); });
+  });
+
   f.addEventListener("submit", function (e) {
     e.preventDefault(); cache(err); cache(att);
     if (v("site_web")) return;
@@ -74,6 +80,7 @@
     if (nom.length < 2) return refuse("Indiquez votre nom et votre prénom.", "nom");
     if (!/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(email)) return refuse("Cette adresse e-mail ne semble pas valable. C'est là que vous recevrez le document.", "email");
     if (adresse.length < 8) return refuse("Indiquez l'adresse du logement et le numéro de lot.", "adresse");
+    if (pro && syndic && syndic.value === "professionnel") return refuse(pro.textContent);
     if (!el("cgv").checked) return refuse("Cochez la case qui accepte les conditions.", "cgv");
     btn.disabled = true;
     var tds = el("tout_de_suite").checked, src = "";
@@ -84,7 +91,7 @@
       "\nLogement et lot : " + adresse +
       "\nSyndic : " + (syndic ? syndic.value : "non précisé") +
       "\nPromesse ou acte prévu : " + (v("promesse") || "non précisé") +
-      "\nExécution immédiate demandée : " + (tds ? "OUI (renonce au délai de 14 jours, art. L.221-28 1°)" : "NON (démarrage au 15e jour)") +
+      "\nExécution immédiate demandée : " + (tds ? "OUI (demande expresse de commencer avant la fin du délai de 14 jours, sait qu'il ne pourra plus se rétracter une fois le document final livré, art. L. 221-25 et L. 221-28, 1°)" : "NON (démarrage au 15e jour)") +
       "\nConditions acceptées le " + new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) +
       (v("message") ? "\n\nMessage : " + v("message") : "");
     var entetes = { "apikey": CLE, "Authorization": "Bearer " + CLE };
