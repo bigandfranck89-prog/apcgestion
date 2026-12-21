@@ -83,7 +83,7 @@
     if (pro && syndic && syndic.value === "professionnel") return refuse(pro.textContent);
     if (!el("cgv").checked) return refuse("Cochez la case qui accepte les conditions.", "cgv");
     btn.disabled = true;
-    var tds = el("tout_de_suite").checked, src = "";
+    var src = "";
     try { src = sessionStorage.getItem("apc_src") || ""; } catch (x) {}
     var ref = "vente-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
     var chemins = [], envoyes = 0, rates = 0;
@@ -91,7 +91,6 @@
       "\nLogement et lot : " + adresse +
       "\nSyndic : " + (syndic ? syndic.value : "non précisé") +
       "\nPromesse ou acte prévu : " + (v("promesse") || "non précisé") +
-      "\nExécution immédiate demandée : " + (tds ? "OUI (demande expresse de commencer avant la fin du délai de 14 jours, sait qu'il ne pourra plus se rétracter une fois le document final livré, art. L. 221-25 et L. 221-28, 1°)" : "NON (démarrage au 15e jour)") +
       "\nConditions acceptées le " + new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) +
       (v("message") ? "\n\nMessage : " + v("message") : "");
     var entetes = { "apikey": CLE, "Authorization": "Bearer " + CLE };
