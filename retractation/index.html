@@ -74,7 +74,7 @@
           <div class="card terra">
             <h3 style="margin-top:0">Confirmez votre rétractation</h3>
             <p id="recap"></p>
-            <p>En cliquant sur le bouton ci-dessous, vous vous rétractez de ce contrat. La demande est annulée et vous ne devez rien.</p>
+            <p>En cliquant sur le bouton ci-dessous, vous vous rétractez de ce contrat. La demande est annulée : vous ne devez rien, et si vous avez déjà payé, vous êtes remboursé en entier.</p>
           </div>
           <div class="msg err" id="erreur2" role="alert"></div>
           <div class="msg info" id="patiente" role="status"></div>
@@ -87,18 +87,20 @@
 
       <div class="modele-bloc">
         <h2>Vous préférez écrire ?</h2>
-        <p>Vous pouvez aussi nous adresser une déclaration sans ambiguïté par e-mail à <a href="mailto:bigandfranck89@gmail.com">bigandfranck89@gmail.com</a> ou par courrier à APC — Franck Bigand, 7 lieu-dit Les Martins, 89330 Verlin, par exemple avec ce modèle :</p>
+        <p>Vous pouvez aussi nous adresser une déclaration sans ambiguïté par e-mail à <a href="mailto:copropriete@apcgestion.fr">copropriete@apcgestion.fr</a> ou par courrier à APC — Franck Bigand, 7 lieu-dit Les Martins, 89330 Verlin, par exemple avec ce modèle. Ajoutez votre numéro de dossier si vous l'avez.</p>
         <div class="modele">
-          <p><strong>Formulaire de rétractation</strong> (à compléter et renvoyer uniquement si vous souhaitez vous rétracter du contrat)</p>
-          <p>À l'attention de Franck Bigand, APC — Assistance Petites Copropriétés, 7 lieu-dit Les Martins, 89330 Verlin, bigandfranck89@gmail.com :</p>
-          <p>Je vous notifie par la présente ma rétractation du contrat portant sur la prestation de services ci-dessous :<br>
-          Commandé le : ………… · Numéro de dossier : …………<br>
-          Nom du consommateur : …………<br>
-          Adresse du consommateur : …………<br>
-          Signature du consommateur (uniquement en cas de notification sur papier) :<br>
-          Date : …………</p>
+          <p><strong>MODÈLE DE FORMULAIRE DE RÉTRACTATION</strong><br>
+          (Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)</p>
+          <p>A l'attention de APC — Assistance Petites Copropriétés, Franck Bigand, 7 lieu-dit Les Martins, 89330 Verlin, copropriete@apcgestion.fr :</p>
+          <p>Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*)/pour la prestation de services (*) ci-dessous :<br>
+          Commandé le (*)/reçu le (*) : …………<br>
+          Nom du (des) consommateur(s) : …………<br>
+          Adresse du (des) consommateur(s) : …………<br>
+          Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier) :<br>
+          Date : …………<br>
+          (*) Rayez la mention inutile.</p>
         </div>
-        <p class="small mut">À savoir : si vous aviez demandé que le travail commence tout de suite et que le document vous a été entièrement livré avant la fin des 14 jours, le droit de rétractation ne s'applique plus (Code de la consommation, art. L.221-28, 1°). Si le travail était commencé mais pas terminé, seule la part déjà faite reste due (art. L.221-25).</p>
+        <p class="small mut">À savoir : avant d'avoir validé les chiffres, vous pouvez renoncer à tout moment, sans rien devoir. Le délai de 14 jours part du jour où vous validez les chiffres. Si vous aviez demandé l'envoi immédiat du document final en validant et qu'il vous a été envoyé avant la fin des 14 jours, vous ne pouvez plus vous rétracter (Code de la consommation, art. L. 221-28, 1°). Si vous vous rétractez après avoir payé et avant d'avoir reçu le document final, vous êtes remboursé en entier, par le même moyen de paiement, dans les 14 jours qui suivent votre message.</p>
       </div>
     </div>
 
@@ -119,7 +121,7 @@
 <footer>
   <div class="wrap">
     <p><strong>APC — Assistance Petites Copropriétés</strong> · Franck Bigand · 7 lieu-dit Les Martins, 89330 Verlin · SIREN 519 339 170 · 06 30 52 99 86</p>
-    <p class="small"><a href="/">Accueil</a> · <a href="/vendre-mon-lot/">Vous vendez votre lot ?</a></p>
+    <p class="small"><a href="/">Accueil</a> · <a href="/pre-etat-date/">Pré-état daté</a> · <a href="/etat-date/">État daté</a></p>
   </div>
 </footer>
 
@@ -157,13 +159,13 @@
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
     .then(function(res){
       cache(el("patiente"));
-      if (!res.ok) { montre(el("erreur2"), "La rétractation n'a pas pu être enregistrée. Réessayez, ou écrivez à bigandfranck89@gmail.com : la date de votre e-mail fera foi."); el("confirmer").disabled = false; return; }
+      if (!res.ok) { montre(el("erreur2"), "La rétractation n'a pas pu être enregistrée. Réessayez, ou écrivez à copropriete@apcgestion.fr : la date de votre e-mail fera foi."); el("confirmer").disabled = false; return; }
       el("numero").textContent = res.d.numero_dossier;
       el("recu").textContent = res.d.recu_le || "";
       el("formulaire").style.display = "none";
       el("confirmation").classList.add("on");
       window.scrollTo(0, 0);
-    }).catch(function(){ cache(el("patiente")); montre(el("erreur2"), "La connexion n'a pas abouti. Réessayez, ou écrivez à bigandfranck89@gmail.com : la date de votre e-mail fera foi."); el("confirmer").disabled = false; });
+    }).catch(function(){ cache(el("patiente")); montre(el("erreur2"), "La connexion n'a pas abouti. Réessayez, ou écrivez à copropriete@apcgestion.fr : la date de votre e-mail fera foi."); el("confirmer").disabled = false; });
   });
 })();
 </script>
