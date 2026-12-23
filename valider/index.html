@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valider les chiffres de votre document — APC</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/logo-apc.svg" type="image/svg+xml">
+<style>
+  /* APC — page /valider/ (T-9262 a, 23/12/2026). Lien personnel envoyé avec le document à relire. Verdict du poste juridique, journal 576. */
+  #valider,#fait{display:none}
+  #valider.on,#fait.on{display:block}
+  .case{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--terra);border-radius:12px;padding:16px 18px;margin:18px 0 6px;cursor:pointer}
+  .case input{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;accent-color:var(--terra-d)}
+  .case span{font-size:16.5px;line-height:1.45;color:var(--ink)}
+  .sous-case{font-size:14.5px;color:var(--ink2);margin:0 0 18px}
+  .btn.gros{display:block;width:100%;text-align:center;font-size:19px;padding:18px 24px}
+  .fiche{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0}
+  .fiche p{margin:6px 0}
+  .petit{font-size:14.5px;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/"><img src="/logo-apc.svg" alt="APC — Assistance Petites Copropriétés"></a>
+    <nav><a href="/">Accueil</a></nav>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+
+    <h1 id="titre">Valider les chiffres de votre document</h1>
+    <div class="msg info" id="patiente" role="status"></div>
+    <div class="msg err" id="arret" role="alert"></div>
+
+    <div id="valider">
+      <div class="fiche">
+        <p>Dossier <strong id="dossier">—</strong></p>
+        <p>Logement : <span id="logement">—</span></p>
+      </div>
+      <p class="lead">Relisez chaque chiffre du document à relire reçu par e-mail, avec vos papiers.</p>
+      <p><strong>Un chiffre ne va pas&nbsp;?</strong> Ne validez pas. Répondez à l'e-mail reçu en nous disant lequel&nbsp;: nous le corrigeons et vous recevez le document à nouveau, sans supplément.</p>
+      <p><strong>Vous ne validez pas&nbsp;?</strong> Vous n'avez rien à faire et vous ne devez rien.</p>
+
+      <label class="case" for="case">
+        <input type="checkbox" id="case">
+        <span id="texte-case"></span>
+      </label>
+      <p class="sous-case" id="sous-case"></p>
+
+      <div class="msg err" id="erreur" role="alert"></div>
+      <button type="button" class="btn gros" id="bouton">Je valide les chiffres et je paie</button>
+      <p class="petit">Vous payez par carte bancaire, sur une page de paiement sécurisée.</p>
+
+      <p class="petit">Quand vous validez les chiffres, vous commandez le document final. Si vous êtes un particulier, vous pouvez alors vous rétracter pendant 14 jours à compter du jour où vous validez les chiffres, sans motif et sans frais, en un clic sur la page <a id="lien-retract" href="/retractation/">Se rétracter</a>, par e-mail à <a href="mailto:copropriete@apcgestion.fr">copropriete@apcgestion.fr</a>, ou avec le formulaire type de cette même page. <a id="lien-cgv" href="/pre-etat-date/#cgv">Conditions de la commande</a>.</p>
+      <p class="petit" id="aide"></p>
+    </div>
+
+    <div id="fait" role="status" aria-live="polite">
+      <div class="fiche">
+        <p id="fait-quand"></p>
+        <p id="fait-case"></p>
+      </div>
+      <p id="fait-suite"></p>
+      <p><a class="btn gros" id="fait-payer" href="#" style="display:none">Payer par carte</a></p>
+      <p class="petit">Vous avez déjà payé&nbsp;? Vous n'avez rien à faire&nbsp;: le document final et votre facture arrivent par e-mail. Une question&nbsp;? Répondez à l'e-mail reçu.</p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>APC — Assistance Petites Copropriétés</strong> · Franck Bigand · 7 lieu-dit Les Martins, 89330 Verlin · SIREN 519 339 170 · 06 30 52 99 86</p>
+    <p class="small"><a href="/">Accueil</a> · <a href="/pre-etat-date/">Pré-état daté</a> · <a href="/etat-date/">État daté</a> · <a href="/retractation/">Se rétracter</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://bmvytqfddrfgcgokoxfn.supabase.co";
+  var CLE = "sb_publishable_tGwuRROW7-AjWdE8K8ZbFA_R8_V2LUU";
+  var H = { "apikey": CLE, "Authorization": "Bearer " + CLE, "Content-Type": "application/json" };
+  function el(id) { return document.getElementById(id); }
+  function montre(e, t) { e.textContent = t; e.classList.add("on"); }
+  function cache(e) { e.classList.remove("on"); }
+  var MOTIFS = {
+    inconnu: "Ce lien n'est pas reconnu. Vérifiez qu'il est complet (copiez-le en entier depuis l'e-mail reçu), ou répondez à cet e-mail : nous vous aidons.",
+    expire: "Ce lien a expiré. Répondez à l'e-mail reçu : nous vous en envoyons un nouveau, sans frais.",
+    remplace: "Un document corrigé vous a été envoyé depuis : utilisez le lien du dernier e-mail reçu.",
+    close: "Cette commande est close ou vous vous êtes rétracté : il n'y a rien à valider ni à payer."
+  };
+  var q = { dossier: "", jeton: "" };
+  try { var u = new URLSearchParams(location.search); q.dossier = (u.get("dossier") || "").trim().toUpperCase(); q.jeton = (u.get("jeton") || "").trim().toLowerCase(); } catch (x) {}
+
+  function appel(nom, corps) {
+    return fetch(API + "/rest/v1/rpc/" + nom, { method: "POST", headers: H, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); });
+  }
+  function arret(t) { cache(el("patiente")); el("valider").classList.remove("on"); montre(el("arret"), t); }
+  function fait(d) {
+    el("valider").classList.remove("on");
+    el("titre").textContent = "Vos chiffres sont validés";
+    el("fait-quand").textContent = "Vous avez validé les chiffres de votre " + d.doc + " (dossier " + d.dossier + ") le " + d.valide_le + ", heure de Paris.";
+    el("fait-case").textContent = d.envoi_immediat
+      ? "Vous avez demandé l'envoi immédiat du document final."
+      : "Vous n'avez pas demandé l'envoi immédiat : le document final vous est envoyé à la fin du délai de 14 jours.";
+    if (d.paiement) {
+      var b = el("fait-payer"); b.href = d.paiement; b.textContent = "Payer " + String(d.montant).replace(/ €/g, "\u00a0€") + " par carte"; b.style.display = "block";
+      el("fait-suite").textContent = "Le paiement n'est pas encore fait ? Il se fait par carte bancaire, sur une page de paiement sécurisée.";
+    } else {
+      el("fait-suite").textContent = "Le moyen de paiement vous est envoyé par e-mail.";
+    }
+    el("fait").classList.add("on");
+  }
+
+  if (!q.dossier || !/^[0-9a-f]{64}$/.test(q.jeton)) { arret(MOTIFS.inconnu); return; }
+  el("lien-retract").href = "/retractation/?dossier=" + encodeURIComponent(q.dossier);
+  montre(el("patiente"), "Chargement de votre dossier…");
+  appel("apc_vente_validation_lire", { p_dossier: q.dossier, p_jeton: q.jeton }).then(function (res) {
+    cache(el("patiente"));
+    if (!res.ok || !res.d) return arret("Votre dossier n'a pas pu être chargé. Réessayez dans un instant, ou répondez à l'e-mail reçu.");
+    var d = res.d;
+    if (!d.ok) return arret(MOTIFS[d.motif] || MOTIFS.inconnu);
+    if (d.deja_validee) return fait(d);
+    var etat = d.doc === "état daté";
+    el("titre").textContent = "Valider les chiffres de votre " + d.doc;
+    el("dossier").textContent = d.dossier;
+    el("logement").textContent = d.logement || "—";
+    el("texte-case").textContent = d.texte_case;
+    el("sous-case").textContent = d.texte_sous_case;
+    el("bouton").textContent = String(d.texte_bouton).replace(/ €/g, "\u00a0€");
+    el("lien-cgv").href = etat ? "/etat-date/#cgv" : "/pre-etat-date/#cgv";
+    el("aide").textContent = "Ce service est une aide administrative. " + (etat
+      ? "Le syndic bénévole vérifie le document avant de le signer : il en reste seul responsable."
+      : "Le document est à vérifier par vous avant de le remettre à l'acheteur ou à votre notaire.");
+    el("valider").classList.add("on");
+  }).catch(function () { arret("La connexion n'a pas abouti. Vérifiez votre accès à internet et rechargez la page."); });
+
+  el("bouton").addEventListener("click", function () {
+    el("bouton").disabled = true; cache(el("erreur"));
+    montre(el("patiente"), "Enregistrement de votre validation…");
+    appel("apc_vente_valider", { p_dossier: q.dossier, p_jeton: q.jeton, p_envoi_immediat: el("case").checked }).then(function (res) {
+      cache(el("patiente"));
+      if (!res.ok || !res.d) { el("bouton").disabled = false; return montre(el("erreur"), "Votre validation n'a pas pu être enregistrée. Réessayez dans un instant : rien n'a été payé."); }
+      var d = res.d;
+      if (!d.ok) return arret(MOTIFS[d.motif] || MOTIFS.inconnu);
+      if (d.paiement && !d.deja_validee) {
+        el("valider").classList.remove("on");
+        montre(el("patiente"), "Validation enregistrée le " + d.valide_le + " (heure de Paris). Ouverture du paiement sécurisé…");
+        window.location.href = d.paiement;
+        return;
+      }
+      fait(d);
+    }).catch(function () { cache(el("patiente")); el("bouton").disabled = false; montre(el("erreur"), "La connexion n'a pas abouti. Réessayez : rien n'a été payé."); });
+  });
+})();
+</script>
+</body>
+</html>
