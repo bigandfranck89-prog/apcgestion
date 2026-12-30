@@ -69,7 +69,7 @@
       <div class="res" id="res" aria-live="polite">
         <div class="tuiles">
           <div class="tuile"><div class="v" id="v-apc">—</div><div class="l">par an avec APC, pour toute la copropriété</div></div>
-          <div class="tuile"><div class="v" id="v-lot">—</div><div class="l">par mois et par lot principal</div></div>
+          <div class="tuile"><div class="v" id="v-lot">—</div><div class="l" id="l-lot">par mois et par lot principal</div></div>
           <div class="tuile eco" id="t-eco"><div class="v" id="v-eco">—</div><div class="l" id="l-eco">d'économie chaque année</div></div>
         </div>
         <div class="barres" id="barres">
@@ -86,7 +86,7 @@
     </div>
 
     <h2>Comment est calculé le prix d'APC ?</h2>
-    <p>6 € par lot principal et par mois, tout compris, avec un minimum de 36 € par mois pour la copropriété. Le premier mois est offert, sans engagement : vous arrêtez quand vous voulez et vos documents vous sont rendus.</p>
+    <p>6 € par lot principal et par mois jusqu'à 15 lots, puis 4 € par lot supplémentaire, tout compris, avec un minimum de 36 € par mois pour la copropriété. Par exemple : 60 € par mois pour 10 lots, 90 € pour 15 lots, 170 € pour 35 lots. Le premier mois est offert, sans engagement : vous arrêtez quand vous voulez et vos documents vous sont rendus.</p>
 
     <div id="bloc-email" class="card terra noprint">
       <h3 style="margin-top:0">Recevoir nos fiches pratiques de syndic bénévole</h3>
@@ -132,9 +132,11 @@
   function calcul(){
     var lots = Math.max(1, Math.min(999, parseInt(lotsI.value, 10) || 0));
     var hono = parseFloat(String(honoI.value).replace(",", ".")) || 0;
-    var mois = Math.max(6 * lots, 36), an = mois * 12;
+    var mois = Math.max(36, 6 * Math.min(lots, 15) + 4 * Math.max(lots - 15, 0)), an = mois * 12;  // 6 € jusqu'à 15 lots, puis 4 € par lot supplémentaire, minimum 36 € (30/12/2026)
     document.getElementById("v-apc").textContent = euro(an);
-    document.getElementById("v-lot").textContent = (lots * 6 >= 36 ? "6 €" : (Math.round(36 / lots * 100) / 100).toLocaleString("fr-FR") + " €");
+    var parLot = Math.round(mois / lots * 100) / 100;
+    document.getElementById("v-lot").textContent = parLot.toLocaleString("fr-FR", { minimumFractionDigits: (parLot % 1 ? 2 : 0), maximumFractionDigits: 2 }) + " €";
+    document.getElementById("l-lot").textContent = (lots >= 6 && lots <= 15) ? "par mois et par lot principal" : "par mois et par lot principal, en moyenne";
     var tEco = document.getElementById("t-eco"), barres = document.getElementById("barres"), phrase = document.getElementById("phrase");
     if (hono > 0) {
       var eco = hono - an, pct = Math.round(eco / hono * 100);
