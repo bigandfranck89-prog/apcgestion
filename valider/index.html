@@ -69,7 +69,7 @@
       </div>
       <p id="fait-suite"></p>
       <p><a class="btn gros" id="fait-payer" href="#" style="display:none">Payer par carte</a></p>
-      <p class="petit">Vous avez déjà payé&nbsp;? Vous n'avez rien à faire&nbsp;: le document final et votre facture arrivent par e-mail. Une question&nbsp;? Répondez à l'e-mail reçu.</p>
+      <p class="petit" id="fait-deja">Vous avez déjà payé&nbsp;? Vous n'avez rien à faire&nbsp;: le document final et votre facture arrivent par e-mail. Une question&nbsp;? Répondez à l'e-mail reçu.</p>
     </div>
 
   </div>
@@ -113,7 +113,10 @@
     el("fait-case").textContent = d.envoi_immediat
       ? "Vous avez demandé l'envoi immédiat du document final."
       : "Vous n'avez pas demandé l'envoi immédiat : le document final vous est envoyé à la fin du délai de 14 jours.";
-    if (d.paiement) {
+    if (d.paye) { // T-9262 e : paiement noté, plus de lien de paiement (pas de second paiement)
+      el("fait-suite").textContent = "Votre paiement de " + String(d.montant).replace(/ €/g, "\u00a0€") + " est bien reçu" + (d.paye_le ? " (le " + d.paye_le + ")" : "") + ". Vous n'avez rien à faire : le document final et votre facture arrivent par e-mail. Une question ? Répondez à l'e-mail reçu.";
+      el("fait-deja").style.display = "none";
+    } else if (d.paiement) {
       var b = el("fait-payer"); b.href = d.paiement; b.textContent = "Payer " + String(d.montant).replace(/ €/g, "\u00a0€") + " par carte"; b.style.display = "block";
       el("fait-suite").textContent = "Le paiement n'est pas encore fait ? Il se fait par carte bancaire, sur une page de paiement sécurisée.";
     } else {
